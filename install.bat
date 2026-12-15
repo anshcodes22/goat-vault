@@ -12,9 +12,9 @@ set "DESKTOP_DIR=%USERPROFILE%\Desktop"
 echo Installing %APP_NAME% for Windows...
 
 set "SRC_APP="
-if exist "%SCRIPT_DIR%\dist-desktop\win-unpacked\GOAT Vault.exe" (
+if exist "%SCRIPT_DIR%\dist-desktop\win-unpacked\goat-vault.exe" (
     set "SRC_APP=%SCRIPT_DIR%\dist-desktop\win-unpacked"
-) else if exist "%SCRIPT_DIR%\win-unpacked\GOAT Vault.exe" (
+) else if exist "%SCRIPT_DIR%\win-unpacked\goat-vault.exe" (
     set "SRC_APP=%SCRIPT_DIR%\win-unpacked"
 )
 
@@ -24,14 +24,14 @@ if "%SRC_APP%"=="" (
         pushd "%SCRIPT_DIR%"
         call npm run desktop:build:win
         popd
-        if exist "%SCRIPT_DIR%\dist-desktop\win-unpacked\GOAT Vault.exe" (
+        if exist "%SCRIPT_DIR%\dist-desktop\win-unpacked\goat-vault.exe" (
             set "SRC_APP=%SCRIPT_DIR%\dist-desktop\win-unpacked"
         )
     )
 )
 
 if "%SRC_APP%"=="" (
-    echo ERROR: Could not find win-unpacked\GOAT Vault.exe.
+    echo ERROR: Could not find win-unpacked\goat-vault.exe.
     echo Run "npm run desktop:build:win" first or place win-unpacked next to install.bat.
     pause
     exit /b 1
@@ -61,7 +61,7 @@ if not "%TMP_VAULT%"=="" (
 rem Create Start Menu and Desktop shortcuts via PowerShell
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ws = New-Object -ComObject WScript.Shell; " ^
-  "$target = '%INSTALL_DIR%\GOAT Vault.exe'; " ^
+  "$target = '%INSTALL_DIR%\goat-vault.exe'; " ^
   "$s1 = $ws.CreateShortcut('%START_MENU_DIR%\GOAT Vault.lnk'); $s1.TargetPath = $target; $s1.WorkingDirectory = '%INSTALL_DIR%'; $s1.IconLocation = $target; $s1.Save(); " ^
   "$s2 = $ws.CreateShortcut('%DESKTOP_DIR%\GOAT Vault.lnk'); $s2.TargetPath = $target; $s2.WorkingDirectory = '%INSTALL_DIR%'; $s2.IconLocation = $target; $s2.Save();"
 

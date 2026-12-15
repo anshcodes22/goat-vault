@@ -12,7 +12,7 @@ APPS_DIR="$DATA_HOME/applications"
 echo "Installing $APP_NAME..."
 
 # Build unpacked desktop app if missing
-if [ ! -x "$SCRIPT_DIR/dist-desktop/linux-unpacked/dsa-vault" ]; then
+if [ ! -x "$SCRIPT_DIR/dist-desktop/linux-unpacked/goat-vault" ]; then
   echo "Building desktop package first..."
   (cd "$SCRIPT_DIR" && npm run desktop:pack)
 fi
@@ -40,7 +40,7 @@ fi
 # Create CLI launcher
 cat > "$BIN_DIR/$BIN_NAME" <<EOF
 #!/usr/bin/env bash
-exec "$INSTALL_DIR/app/dsa-vault" --no-sandbox "\$@"
+exec "$INSTALL_DIR/app/goat-vault" --no-sandbox "\$@"
 EOF
 chmod +x "$BIN_DIR/$BIN_NAME"
 
@@ -54,7 +54,7 @@ Icon=$INSTALL_DIR/icon.png
 Terminal=false
 Type=Application
 Categories=Development;Education;
-StartupWMClass=dsa-vault
+StartupWMClass=goat-vault
 EOF
 chmod +x "$APPS_DIR/goat-vault.desktop"
 

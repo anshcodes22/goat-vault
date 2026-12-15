@@ -1,7 +1,7 @@
 {
-  "name": "dsa-vault",
+  "name": "goat-vault",
   "version": "1.0.0",
-  "description": "DSA Vault — Personal Data Structures & Algorithms Knowledge Management Desktop App",
+  "description": "GOAT Vault — Personal Data Structures & Algorithms Knowledge Management Desktop App",
   "main": "electron/main.js",
   "scripts": {
     "server": "cd server && npm run dev",
@@ -41,6 +41,7 @@
   "build": {
     "appId": "com.goatvault.dsavault",
     "productName": "GOAT Vault",
+    "executableName": "goat-vault",
     "directories": {
       "output": "dist-desktop"
     },
@@ -59,22 +60,37 @@
       "icon": "client/public/logo.png",
       "category": "Development",
       "maintainer": "GOAT Vault <local@goatvault.app>",
+      "desktop": {
+        "entry": {
+          "Name": "GOAT Vault",
+          "StartupWMClass": "goat-vault"
+        }
+      },
       "executableArgs": [
         "--no-sandbox"
-      ]
+      ],
+      "artifactName": "goat-vault-${version}-linux-${arch}.${ext}"
     },
     "win": {
       "target": [
         "portable",
         "zip"
       ],
-      "icon": "electron/icon.ico"
+      "icon": "electron/icon.ico",
+      "artifactName": "goat-vault-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "goat-vault-${version}-win-${arch}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "goat-vault-${version}-win-${arch}-portable.${ext}"
     },
     "mac": {
       "target": [
         "dmg"
       ],
-      "icon": "client/public/logo.png"
+      "icon": "client/public/logo.png",
+      "artifactName": "goat-vault-${version}-mac-${arch}.${ext}"
     }
   }
 }

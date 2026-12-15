@@ -1,4 +1,4 @@
-# GOAT Vault (DSA Vault)
+# GOAT Vault
 
 **GOAT Vault** is an offline-first desktop application for software engineers and competitive programmers to store, organize, deeply understand, and revise Data Structures & Algorithms (DSA) problems across platforms like LeetCode, TakeUForward, Codeforces, CSES, CodeChef, and AtCoder.
 
@@ -8,12 +8,22 @@ Everything is saved locally on your disk (`vault-data/`) with no external databa
 
 ## Download
 
-Get the latest desktop build from [GitHub Releases](https://github.com/anshcodes22/goat-vault/releases/latest):
+Download the latest installers from [GitHub Releases](https://github.com/anshcodes22/goat-vault/releases/latest):
 
-| Platform | Download | Formats |
-| --- | --- | --- |
-| **Windows (x64)** | [Download for Windows](https://github.com/anshcodes22/goat-vault/releases/latest) | Installer (`Setup.exe`) & Portable (`.exe`) |
-| **Linux (x64)** | [Download for Linux](https://github.com/anshcodes22/goat-vault/releases/latest) | Debian/Ubuntu (`.deb`) & Portable (`.AppImage`) |
+### Windows (x64)
+- **Installer (`.exe`)**: [goat-vault-1.0.0-win-x64-setup.exe](https://github.com/anshcodes22/goat-vault/releases/latest/download/goat-vault-1.0.0-win-x64-setup.exe) — standard Windows setup wizard (adds Start Menu & Desktop shortcuts).
+- **Portable (`.exe`)**: [goat-vault-1.0.0-win-x64-portable.exe](https://github.com/anshcodes22/goat-vault/releases/latest/download/goat-vault-1.0.0-win-x64-portable.exe) — single-file executable, no installation required.
+
+### Linux (x64)
+- **Ubuntu / Debian (`.deb`) — Recommended for Installation**: [goat-vault-1.0.0-linux-amd64.deb](https://github.com/anshcodes22/goat-vault/releases/latest/download/goat-vault-1.0.0-linux-amd64.deb)
+  ```bash
+  sudo apt install ./goat-vault-1.0.0-linux-amd64.deb
+  ```
+- **Any Linux Distro (`.AppImage`) — Portable / No Install**: [goat-vault-1.0.0-linux-x86_64.AppImage](https://github.com/anshcodes22/goat-vault/releases/latest/download/goat-vault-1.0.0-linux-x86_64.AppImage)
+  ```bash
+  chmod +x goat-vault-1.0.0-linux-x86_64.AppImage
+  ./goat-vault-1.0.0-linux-x86_64.AppImage
+  ```
 
 ---
 
