@@ -1,0 +1,134 @@
+name: Build & Release GOAT Vault Desktop
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      build_installers:
+        description: 'Build desktop installers for Linux, Windows, and macOS'
+        required: false
+        default: 'true'
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Build & Verify Storage/API Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+            server/package-lock.json
+
+      - name: Install dependencies (root, client, server)
+        run: |
+          npm ci
+          npm ci --prefix client
+          npm ci --prefix server
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Run vault disk storage & transfer tests
+        run: npm run test:vault
+
+      - name: Run end-to-end API tests against disk storage
+        run: |
+          mkdir -p /tmp/ci-vault-e2e
+          DSA_VAULT_DATA_DIR=/tmp/ci-vault-e2e PORT=5000 node server/index.js &
+          SRV_PID=$!
+          sleep 2
+          npm run test:e2e
+          kill $SRV_PID || true
+
+  build-desktop:
+    name: Build Desktop (${{ matrix.os }})
+    needs: test
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'workflow_dispatch' && inputs.build_installers != false)
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+            cmd: npx electron-builder --linux deb AppImage --x64 --publish never
+          - os: windows-latest
+            platform: windows
+            cmd: npx electron-builder --win portable nsis --x64 --publish never
+          - os: macos-latest
+            platform: macos
+            cmd: npx electron-builder --mac dmg --publish never
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+            server/package-lock.json
+
+      - name: Install dependencies (root, client, server)
+        shell: bash
+        run: |
+          npm ci
+          npm ci --prefix client
+          npm ci --prefix server
+
+      - name: Build frontend
+        shell: bash
+        run: npm run build
+
+      - name: Package desktop installers (${{ matrix.platform }})
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: ${{ matrix.cmd }}
+
+      - name: Collect installers for upload
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          find dist-desktop -maxdepth 1 -type f \( -name "*.exe" -o -name "*.deb" -o -name "*.AppImage" -o -name "*.dmg" -o -name "*.zip" \) -exec cp {} release-assets/ \;
+          ls -lh release-assets/
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: goat-vault-${{ matrix.platform }}
+          path: release-assets/*
+
+      - name: Attach installers to GitHub Release (on tag push)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true
