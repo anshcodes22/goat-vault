@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs & Desktop installers (too large for Git; upload to GitHub Releases)
+dist-desktop/
+client/dist/
+client/public/monaco/
+
+# Local user vault data & environment secrets
+vault-data/
+server/.env
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,80 @@
+{
+  "name": "dsa-vault",
+  "version": "1.0.0",
+  "description": "DSA Vault — Personal Data Structures & Algorithms Knowledge Management Desktop App",
+  "main": "electron/main.js",
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "seed": "cd server && node seed.js",
+    "clear": "cd server && node clear.js",
+    "build": "cd client && npm run build",
+    "start": "cd server && NODE_ENV=production node index.js",
+    "test:e2e": "cd server && node test-e2e.js",
+    "test:vault": "cd server && node test-vault-transfer.js",
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "electron": "npm run build && electron .",
+    "electron:dev": "node electron/dev.js",
+    "electron:start": "electron .",
+    "desktop:pack": "npm run build && electron-builder --dir",
+    "desktop:build": "npm run build && electron-builder",
+    "desktop:build:win": "npm run build && electron-builder --win --x64",
+    "desktop:build:win:nsis": "npm run build && electron-builder --win nsis --x64"
+  },
+  "keywords": [
+    "dsa",
+    "leetcode",
+    "codeforces",
+    "electron",
+    "desktop",
+    "revision",
+    "algorithms"
+  ],
+  "author": "GOAT Vault <local@goatvault.app>",
+  "homepage": "https://goatvault.local",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^10.0.6",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.goatvault.dsavault",
+    "productName": "GOAT Vault",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "!server/.env",
+      "client/dist/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "icon": "client/public/logo.png",
+      "category": "Development",
+      "maintainer": "GOAT Vault <local@goatvault.app>",
+      "executableArgs": [
+        "--no-sandbox"
+      ]
+    },
+    "win": {
+      "target": [
+        "portable",
+        "zip"
+      ],
+      "icon": "electron/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "client/public/logo.png"
+    }
+  }
+}
