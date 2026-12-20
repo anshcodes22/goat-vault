@@ -29,20 +29,20 @@ All data is stored locally as portable JSON files inside `vault-data/` with no e
 Download the latest installers from [GitHub Releases (v1.1.0)](https://github.com/anshcodes22/goat-vault/releases/tag/v1.1.0):
 
 ### Windows (x64)
-- **Installer (`.exe`):** [goat-vault-1.0.0-win-x64-setup.exe](https://github.com/anshcodes22/goat-vault/releases/download/v1.1.0/goat-vault-1.0.0-win-x64-setup.exe)
-- **Portable (`.exe`):** [goat-vault-1.0.0-win-x64-portable.exe](https://github.com/anshcodes22/goat-vault/releases/download/v1.1.0/goat-vault-1.0.0-win-x64-portable.exe)
+- **Installer (`.exe`):** [goat-vault-1.1.0-win-x64-setup.exe](https://github.com/anshcodes22/goat-vault/releases/download/v1.1.0/goat-vault-1.1.0-win-x64-setup.exe)
+- **Portable (`.exe`):** [goat-vault-1.1.0-win-x64-portable.exe](https://github.com/anshcodes22/goat-vault/releases/download/v1.1.0/goat-vault-1.1.0-win-x64-portable.exe)
 
 ### Debian / Ubuntu (x64)
-- **Debian Package (`.deb`):** [goat-vault-1.0.0-linux-amd64.deb](https://github.com/anshcodes22/goat-vault/releases/download/v1.1.0/goat-vault-1.0.0-linux-amd64.deb)
+- **Debian Package (`.deb`):** [goat-vault-1.1.0-linux-amd64.deb](https://github.com/anshcodes22/goat-vault/releases/download/v1.1.0/goat-vault-1.1.0-linux-amd64.deb)
   ```bash
-  sudo apt install ./goat-vault-1.0.0-linux-amd64.deb
+  sudo apt install ./goat-vault-1.1.0-linux-amd64.deb
   ```
 
 ### Linux (x64)
-- **AppImage (`.AppImage`):** [goat-vault-1.0.0-linux-x86_64.AppImage](https://github.com/anshcodes22/goat-vault/releases/download/v1.1.0/goat-vault-1.0.0-linux-x86_64.AppImage)
+- **AppImage (`.AppImage`):** [goat-vault-1.1.0-linux-x86_64.AppImage](https://github.com/anshcodes22/goat-vault/releases/download/v1.1.0/goat-vault-1.1.0-linux-x86_64.AppImage)
   ```bash
-  chmod +x goat-vault-1.0.0-linux-x86_64.AppImage
-  ./goat-vault-1.0.0-linux-x86_64.AppImage
+  chmod +x goat-vault-1.1.0-linux-x86_64.AppImage
+  ./goat-vault-1.1.0-linux-x86_64.AppImage
   ```
 
 ## Local Development

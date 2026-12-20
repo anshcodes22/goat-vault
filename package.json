@@ -1,6 +1,6 @@
 {
   "name": "goat-vault",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "GOAT Vault — Personal Data Structures & Algorithms Knowledge Management Desktop App",
   "main": "electron/main.js",
   "scripts": {
