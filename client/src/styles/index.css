@@ -4,25 +4,285 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-800;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0c0c0c;
+    color: #f3f0eb;
   }
 }
 
-/* Custom scrollbars */
+/* Custom dark scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0c0c0c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #2b2b2b;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #404040;
+}
+
+/* Editorial & Script Font Utilities */
+.font-editorial {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+.font-script {
+  font-family: 'Allura', cursive;
+}
+
+/* =========================================================================
+   Unified Dark Editorial Theme (inspired by aonnoysengupta.com)
+   Harmonizes all post-desktop pages with #0c0c0c matte surfaces,
+   hairline borders, #f3f0eb typography, and #f25c19 orange accents.
+   ========================================================================= */
+.gv-app-shell {
+  background-color: #0c0c0c;
+  color: #f3f0eb;
+}
+
+.gv-app-shell main .bg-white,
+.gv-app-shell main .bg-white\/95 {
+  background-color: #111111 !important;
+}
+
+.gv-app-shell main .bg-slate-50,
+.gv-app-shell main .bg-slate-50\/60,
+.gv-app-shell main .bg-slate-50\/70,
+.gv-app-shell main .bg-slate-50\/80,
+.gv-app-shell main .bg-slate-100 {
+  background-color: #161616 !important;
+}
+
+.gv-app-shell main .bg-slate-200 {
+  background-color: #242424 !important;
+}
+
+.gv-app-shell main .border-slate-100,
+.gv-app-shell main .border-slate-200,
+.gv-app-shell main .border-slate-200\/80,
+.gv-app-shell main .border-slate-300 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.gv-app-shell main .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.gv-app-shell main .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.gv-app-shell main .text-slate-900,
+.gv-app-shell main .text-slate-800 {
+  color: #f3f0eb !important;
+}
+
+.gv-app-shell main .text-slate-700,
+.gv-app-shell main .text-slate-600 {
+  color: #bdb8af !important;
+}
+
+.gv-app-shell main .text-slate-500,
+.gv-app-shell main .text-slate-400 {
+  color: #827e76 !important;
+}
+
+.gv-app-shell main .hover\:bg-slate-50:hover,
+.gv-app-shell main .hover\:bg-slate-100:hover,
+.gv-app-shell main .hover\:bg-slate-200:hover {
+  background-color: #1f1f1f !important;
+}
+
+.gv-app-shell main .hover\:text-slate-900:hover,
+.gv-app-shell main .hover\:text-slate-800:hover {
+  color: #ffffff !important;
+}
+
+/* Form controls inside dark editorial shell */
+.gv-app-shell main input[type="text"],
+.gv-app-shell main input[type="url"],
+.gv-app-shell main input[type="date"],
+.gv-app-shell main input[type="search"],
+.gv-app-shell main input[type="number"],
+.gv-app-shell main input:not([type]),
+.gv-app-shell main select,
+.gv-app-shell main textarea {
+  background-color: #0e0e0e !important;
+  color: #f3f0eb !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color-scheme: dark;
+}
+
+.gv-app-shell main input::placeholder,
+.gv-app-shell main textarea::placeholder {
+  color: #5e5b56 !important;
+}
+
+.gv-app-shell main input:focus,
+.gv-app-shell main select:focus,
+.gv-app-shell main textarea:focus {
+  border-color: #f25c19 !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(242, 92, 25, 0.18) !important;
+}
+
+/* Re-tint bright blue accents into orange theme inside dark shell */
+.gv-app-shell main .bg-blue-600 {
+  background-color: #f25c19 !important;
+}
+.gv-app-shell main .hover\:bg-blue-700:hover {
+  background-color: #ff6d2c !important;
+}
+.gv-app-shell main .bg-blue-50,
+.gv-app-shell main .bg-blue-50\/60,
+.gv-app-shell main .bg-blue-50\/70,
+.gv-app-shell main .bg-blue-100,
+.gv-app-shell main .bg-blue-100\/60 {
+  background-color: rgba(242, 92, 25, 0.12) !important;
+}
+.gv-app-shell main .text-blue-950,
+.gv-app-shell main .text-blue-900,
+.gv-app-shell main .text-blue-800 {
+  color: #f3f0eb !important;
+}
+.gv-app-shell main .border-blue-100,
+.gv-app-shell main .border-blue-200,
+.gv-app-shell main .border-blue-200\/70,
+.gv-app-shell main .border-blue-200\/80 {
+  border-color: rgba(242, 92, 25, 0.28) !important;
+}
+.gv-app-shell main .text-blue-500,
+.gv-app-shell main .text-blue-600,
+.gv-app-shell main .text-blue-700,
+.gv-app-shell main .hover\:text-blue-600:hover,
+.gv-app-shell main .hover\:text-blue-800:hover {
+  color: #fb923c !important;
+}
+
+/* Soften status cards for dark mode legibility */
+.gv-app-shell main .bg-amber-50,
+.gv-app-shell main .bg-emerald-50,
+.gv-app-shell main .bg-purple-50,
+.gv-app-shell main .bg-rose-50 {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+.gv-app-shell main .border-amber-200\/60,
+.gv-app-shell main .border-amber-200,
+.gv-app-shell main .border-emerald-100,
+.gv-app-shell main .border-purple-100,
+.gv-app-shell main .border-rose-200 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.gv-app-shell main .text-amber-900,
+.gv-app-shell main .text-amber-700,
+.gv-app-shell main .text-amber-600 {
+  color: #fbbf24 !important;
+}
+.gv-app-shell main .text-emerald-700,
+.gv-app-shell main .text-emerald-600 {
+  color: #34d399 !important;
+}
+.gv-app-shell main .text-rose-800,
+.gv-app-shell main .text-rose-700 {
+  color: #fb7185 !important;
+}
+.gv-app-shell main .shadow-xs,
+.gv-app-shell main .shadow-sm {
+  box-shadow: none !important;
+}
+
+/* Concentric swirl ring animations (Landing Page) */
+@keyframes swirl-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes swirl-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.swirl-ring {
+  transform-box: view-box;
+  transform-origin: 500px 500px;
+  will-change: transform;
+}
+
+.swirl-cw {
+  animation: swirl-cw linear infinite;
+}
+
+.swirl-ccw {
+  animation: swirl-ccw linear infinite;
+}
+
+/* Subtle diagonal woven texture for landing top capsule nav */
+.capsule-weave {
+  background-color: #161616;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+/* Crisp pixel rendering for halftone statue bust */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes statue-breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.statue-float {
+  animation: statue-breathe 7s ease-in-out infinite;
+}
+
+@keyframes ticker-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee 24s linear infinite;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }

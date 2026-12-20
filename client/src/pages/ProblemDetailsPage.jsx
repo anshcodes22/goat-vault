@@ -367,7 +367,7 @@ export const ProblemDetailsPage = () => {
                 <Link
                   key={topic}
                   to={`/problems?topic=${encodeURIComponent(topic)}`}
-                  className="px-2.5 py-1 text-xs font-medium rounded-md bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors"
+                  className="px-2.5 py-1 text-xs font-medium rounded-md bg-[#181818] text-[#e7e4dc] border border-white/15 hover:border-white/30 transition-colors"
                 >
                   {topic}
                 </Link>
@@ -376,7 +376,7 @@ export const ProblemDetailsPage = () => {
                 <Link
                   key={tag}
                   to={`/problems?topic=${encodeURIComponent(tag)}`}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md bg-[#181818] text-[#d6d3cb] border border-white/15 hover:border-white/30 transition-colors"
                 >
                   <TagIcon className="w-3 h-3 opacity-70" />
                   <span>#{tag}</span>
@@ -386,8 +386,8 @@ export const ProblemDetailsPage = () => {
 
             {/* First Time Solve Status */}
             {problem.firstSolveStatus && (
-              <div className="flex items-start sm:items-center gap-2 p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs text-blue-950">
-                <span className="font-bold text-blue-700 uppercase text-[10px] tracking-wider px-2 py-0.5 rounded-md bg-blue-100 border border-blue-200 flex-shrink-0">
+              <div className="flex items-start sm:items-center gap-2 p-2.5 rounded-xl bg-[#141414] border border-white/10 text-xs text-[#e7e4dc]">
+                <span className="font-mono font-semibold text-[#fb923c] uppercase text-[10px] tracking-wider px-2 py-0.5 rounded-md bg-[#1f1610] border border-[#f25c19]/30 flex-shrink-0">
                   First Solve Outcome
                 </span>
                 <span className="font-medium leading-relaxed">{problem.firstSolveStatus}</span>
@@ -709,7 +709,7 @@ export const ProblemDetailsPage = () => {
 
                   {rev.variantReviewed && (
                     <div className="mb-2">
-                      <span className="inline-block px-2 py-0.5 text-[10px] font-medium rounded bg-blue-50 text-blue-700 border border-blue-200">
+                      <span className="inline-block px-2 py-0.5 text-[10px] font-medium rounded bg-[#181818] text-[#e7e4dc] border border-white/15">
                         Variant: {rev.variantReviewed}
                       </span>
                     </div>

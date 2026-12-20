@@ -16,6 +16,8 @@ const tagRoutes = require('./routes/tagRoutes');
 const statsRoutes = require('./routes/statsRoutes');
 const trickRoutes = require('./routes/trickRoutes');
 const vaultRoutes = require('./routes/vaultRoutes');
+const updateRoutes = require('./routes/updateRoutes');
+const patternRoutes = require('./routes/patternRoutes');
 
 const createApp = ({ serveStatic = false, clientDistDir } = {}) => {
   const app = express();
@@ -46,6 +48,8 @@ const createApp = ({ serveStatic = false, clientDistDir } = {}) => {
   app.use('/api/stats', statsRoutes);
   app.use('/api/tricks', trickRoutes);
   app.use('/api/vault', vaultRoutes);
+  app.use('/api/updates', updateRoutes);
+  app.use('/api/patterns', patternRoutes);
 
   // Serve frontend static build in production / desktop mode
   const resolvedDist = clientDistDir || path.join(__dirname, '../client/dist');

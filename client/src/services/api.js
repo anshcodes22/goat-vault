@@ -144,4 +144,28 @@ export const vaultService = {
   },
 };
 
+export const updateService = {
+  checkUpdates: async () => {
+    const response = await api.get('/updates/check');
+    return response.data;
+  },
+
+  applyUpdate: async () => {
+    const response = await api.post('/updates/apply');
+    return response.data;
+  },
+};
+
+export const patternService = {
+  getPatterns: async () => {
+    const response = await api.get('/patterns');
+    return response.data;
+  },
+
+  savePatternDescription: async (name, description) => {
+    const response = await api.put(`/patterns/${encodeURIComponent(name)}`, { description });
+    return response.data;
+  },
+};
+
 export default api;

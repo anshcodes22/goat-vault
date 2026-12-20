@@ -22,7 +22,7 @@ export const Layout = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+    <div className="gv-app-shell h-screen overflow-hidden flex flex-col bg-[#0c0c0c] text-[#f3f0eb]">
       <Navbar
         onToggleSidebar={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         onOpenSearch={() => setIsSearchOpen(true)}
@@ -36,7 +36,10 @@ export const Layout = () => {
           onCloseMobile={() => setIsMobileMenuOpen(false)}
         />
 
-        <main className="flex-1 overflow-y-auto min-w-0 bg-slate-50/60 p-4 sm:p-6 lg:p-8">
+        <main
+          id="gv-main-scroll"
+          className="flex-1 overflow-y-auto min-w-0 bg-[#0c0c0c] p-4 sm:p-6 lg:p-8 scroll-smooth"
+        >
           <div className="max-w-7xl mx-auto">
             <Outlet />
           </div>

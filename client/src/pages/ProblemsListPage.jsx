@@ -209,21 +209,21 @@ export const ProblemsListPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Header (matches Patterns editorial font & design) */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/10">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Problems Vault
+          <h1 className="font-editorial text-3xl sm:text-4xl font-light tracking-[-0.03em] text-[#f3f0eb]">
+            Problems <span className="italic font-normal text-white">vault.</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Manage, search, filter and track revisions across all your solved DSA questions.
+          <p className="text-xs sm:text-sm text-neutral-500 mt-1.5 max-w-xl">
+            Manage, search, filter, and organize all your solved DSA questions.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 self-start sm:self-auto">
           <Link
             to="/problems/new"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#f25c19] hover:bg-[#ff6d2c] text-white text-xs sm:text-sm font-medium rounded-full transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Problem</span>
@@ -616,11 +616,11 @@ export const ProblemsListPage = () => {
                             {filledVariants.map((app) => (
                               <span
                                 key={app.id || app.name}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold bg-blue-50 text-blue-700 rounded-md border border-blue-200"
+                                className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-medium bg-[#181818] text-[#e7e4dc] rounded-md border border-white/15"
                               >
                                 <span>{app.name}</span>
                                 {app.timeComplexity && (
-                                  <span className="font-mono text-[9px] text-blue-500 bg-blue-100/60 px-1 py-0.2 rounded">
+                                  <span className="font-mono text-[9.5px] text-[#fb923c] bg-[#0d0d0d] border border-white/10 px-1.5 py-0.5 rounded">
                                     {app.timeComplexity}
                                   </span>
                                 )}
@@ -734,11 +734,11 @@ export const ProblemsListPage = () => {
                       {filledVariants.map((app) => (
                         <span
                           key={app.id || app.name}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold bg-blue-50 text-blue-700 rounded-md border border-blue-200"
+                          className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-medium bg-[#181818] text-[#e7e4dc] rounded-md border border-white/15"
                         >
                           <span>{app.name}</span>
                           {app.timeComplexity && (
-                            <span className="font-mono text-[9px] text-blue-500">
+                            <span className="font-mono text-[9px] text-[#fb923c] bg-[#0d0d0d] border border-white/10 px-1 rounded">
                               {app.timeComplexity}
                             </span>
                           )}

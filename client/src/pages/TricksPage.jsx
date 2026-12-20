@@ -238,34 +238,22 @@ export const TricksPage = () => {
 
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
-      {/* Top Banner / Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      {/* Top Banner / Header (matches Patterns editorial font & design) */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/10">
         <div>
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-amber-50 border border-amber-200/70 rounded-xl text-amber-600 shadow-2xs">
-              <Lightbulb className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                  Known Tricks & Patterns
-                </h1>
-                <span className="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
-                  {tricks.length} {tricks.length === 1 ? 'Trick' : 'Tricks'}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Save, organize, and quickly recall recurring algorithmic tricks, bitwise hacks, and code snippets.
-              </p>
-            </div>
-          </div>
+          <h1 className="font-editorial text-3xl sm:text-4xl font-light tracking-[-0.03em] text-[#f3f0eb]">
+            Known <span className="italic font-normal text-white">tricks.</span>
+          </h1>
+          <p className="text-xs sm:text-sm text-neutral-500 mt-1.5 max-w-xl">
+            Save, organize, and quickly recall recurring algorithmic tricks, bitwise hacks, and code snippets.
+          </p>
         </div>
 
         {/* Action Button */}
         <button
           type="button"
           onClick={handleOpenAddModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-95 rounded-xl shadow-sm hover:shadow transition-all"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#f25c19] hover:bg-[#ff6d2c] rounded-full transition-colors self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Trick</span>
@@ -424,8 +412,8 @@ export const TricksPage = () => {
           )}
         </div>
       ) : (
-        /* Tricks Grid / List */
-        <div className="grid grid-cols-1 gap-6">
+        /* Tricks Grid (narrower cards in responsive 2-col layout, dark editorial theme) */
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-6xl">
           {filteredTricks.map((trick) => {
             const isCopied = copiedMap[trick._id];
             const isExpanded = expandedCards[trick._id];
@@ -435,13 +423,17 @@ export const TricksPage = () => {
             return (
               <div
                 key={trick._id}
-                className="bg-white rounded-xl border border-slate-200 shadow-2xs hover:shadow-sm transition-all overflow-hidden flex flex-col"
+                className="rounded-2xl border border-white/10 hover:border-white/25 transition-colors overflow-hidden flex flex-col"
+                style={{ backgroundColor: '#0f0f0f' }}
               >
                 {/* Trick Card Header */}
-                <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-start justify-between gap-3 bg-slate-50/50">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 flex-wrap mb-1.5">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                <div
+                  className="p-4 sm:p-5 border-b border-white/10 flex items-start justify-between gap-3"
+                  style={{ backgroundColor: '#121212' }}
+                >
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap mb-2">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-medium bg-[#1f1610] text-[#fb923c] border border-[#f25c19]/30">
                         <Code2 className="w-3 h-3" />
                         {trick.language || 'C++'}
                       </span>
@@ -449,51 +441,54 @@ export const TricksPage = () => {
                         trick.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-mono bg-[#181818] text-neutral-300 border border-white/10"
                           >
-                            <TagIcon className="w-2.5 h-2.5 text-slate-400" />
+                            <TagIcon className="w-2.5 h-2.5 text-neutral-500" />
                             {tag}
                           </span>
                         ))}
-                      <span className="text-[11px] text-slate-400 ml-auto sm:ml-2">
+                      <span className="text-[10.5px] font-mono text-neutral-500 ml-auto">
                         {formatRelativeTime(trick.createdAt)}
                       </span>
                     </div>
 
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+                    <h2 className="text-base font-medium text-[#f3f0eb] tracking-tight truncate">
                       {trick.title}
                     </h2>
                   </div>
 
                   {/* Actions: Edit & Delete */}
-                  <div className="flex items-center gap-1.5 self-end sm:self-start">
+                  <div className="flex items-center gap-1 shrink-0">
                     <button
                       type="button"
                       onClick={() => handleOpenEditModal(trick)}
-                      className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-200"
+                      className="p-1.5 text-neutral-500 hover:text-[#fb923c] hover:bg-white/5 rounded-lg transition-colors"
                       title="Edit trick"
                     >
-                      <Edit2 className="w-4 h-4" />
+                      <Edit2 className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(trick)}
-                      className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors border border-transparent hover:border-rose-200"
+                      className="p-1.5 text-neutral-500 hover:text-rose-400 hover:bg-white/5 rounded-lg transition-colors"
                       title="Delete trick"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
 
                 {/* Description Body */}
                 {trick.description && (
-                  <div className="px-4 sm:px-5 py-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed bg-white border-b border-slate-100">
-                    <div className="font-semibold text-slate-500 text-[11px] uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                      <BookOpen className="w-3 h-3 text-slate-400" />
-                      <span>Observation & Explanation</span>
+                  <div
+                    className="px-4 sm:px-5 py-3.5 text-xs sm:text-[13px] text-neutral-300 leading-relaxed border-b border-white/[0.08]"
+                    style={{ backgroundColor: '#0f0f0f' }}
+                  >
+                    <div className="font-mono text-[10px] text-neutral-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                      <BookOpen className="w-3 h-3 text-neutral-500" />
+                      <span>Observation &amp; Explanation</span>
                     </div>
-                    <p className="whitespace-pre-line text-slate-700 font-sans">
+                    <p className="whitespace-pre-line text-neutral-300">
                       {trick.description}
                     </p>
                   </div>
@@ -501,12 +496,15 @@ export const TricksPage = () => {
 
                 {/* Code Example Area */}
                 {trick.code ? (
-                  <div className="p-4 sm:p-5 bg-slate-50/70 flex-1 flex flex-col justify-between">
+                  <div
+                    className="p-4 sm:p-5 flex-1 flex flex-col justify-between"
+                    style={{ backgroundColor: '#0c0c0c' }}
+                  >
                     <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                        <Code2 className="w-3.5 h-3.5 text-blue-600" />
-                        <span>Code Example</span>
-                        <span className="text-[11px] text-slate-400 font-normal">
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono text-neutral-400">
+                        <Code2 className="w-3.5 h-3.5 text-[#f25c19]" />
+                        <span>snippet</span>
+                        <span className="text-neutral-600">
                           ({codeLines.length} {codeLines.length === 1 ? 'line' : 'lines'})
                         </span>
                       </div>
@@ -514,18 +512,19 @@ export const TricksPage = () => {
                       <button
                         type="button"
                         onClick={() => handleCopyCode(trick._id, trick.code)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-md transition-colors shadow-2xs"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono text-neutral-300 hover:text-white rounded-md border border-white/10 hover:border-white/25 transition-colors"
+                        style={{ backgroundColor: '#141414' }}
                         title="Copy code to clipboard"
                       >
                         {isCopied ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-emerald-600" />
-                            <span className="text-emerald-600">Copied!</span>
+                            <Check className="w-3 h-3 text-emerald-400" />
+                            <span className="text-emerald-400">Copied</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5 text-slate-500" />
-                            <span>Copy Code</span>
+                            <Copy className="w-3 h-3 text-neutral-400" />
+                            <span>Copy</span>
                           </>
                         )}
                       </button>
@@ -533,26 +532,25 @@ export const TricksPage = () => {
 
                     {/* Code Container */}
                     <div
-                      className={`relative rounded-lg border border-slate-200 bg-white overflow-hidden transition-all font-mono text-xs ${
-                        !isExpanded && isLongCode ? 'max-h-64' : 'max-h-none'
+                      className={`relative rounded-xl border border-white/10 overflow-hidden transition-all font-mono text-xs ${
+                        !isExpanded && isLongCode ? 'max-h-56' : 'max-h-none'
                       }`}
+                      style={{ backgroundColor: '#080808' }}
                     >
-                      <pre className="p-3.5 text-slate-800 overflow-x-auto leading-relaxed select-text font-mono text-xs sm:text-[13px] bg-slate-50/30">
+                      <pre className="p-3.5 text-[#e8e5de] overflow-x-auto leading-relaxed select-text font-mono text-xs">
                         <code>{trick.code}</code>
                       </pre>
 
-                      {/* Gradient overlay if long and collapsed */}
                       {!isExpanded && isLongCode && (
-                        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none" />
+                        <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#080808] via-[#080808]/85 to-transparent pointer-events-none" />
                       )}
                     </div>
 
-                    {/* Expand/Collapse Toggle if code is long */}
                     {isLongCode && (
                       <button
                         type="button"
                         onClick={() => toggleCardExpand(trick._id)}
-                        className="mt-2 self-center inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-800 transition-colors"
+                        className="mt-2.5 self-center inline-flex items-center gap-1 text-[11px] font-mono text-[#fb923c] hover:text-white transition-colors"
                       >
                         {isExpanded ? (
                           <>
@@ -562,15 +560,18 @@ export const TricksPage = () => {
                         ) : (
                           <>
                             <ChevronDown className="w-3.5 h-3.5" />
-                            <span>Expand code ({codeLines.length} lines)</span>
+                            <span>Expand ({codeLines.length} lines)</span>
                           </>
                         )}
                       </button>
                     )}
                   </div>
                 ) : (
-                  <div className="p-4 bg-slate-50/50 text-xs text-slate-400 italic">
-                    No code snippet provided for this trick.
+                  <div
+                    className="p-4 text-xs text-neutral-600 italic font-mono"
+                    style={{ backgroundColor: '#0c0c0c' }}
+                  >
+                    // no code snippet provided
                   </div>
                 )}
               </div>

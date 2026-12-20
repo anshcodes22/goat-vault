@@ -36,8 +36,34 @@ export const CodeEditor = ({
     }
   };
 
+  const handleBeforeMount = (monaco) => {
+    monaco.editor.defineTheme('gv-dark-grey', {
+      base: 'vs-dark',
+      inherit: true,
+      rules: [
+        { token: 'comment', foreground: '7c7972', fontStyle: 'italic' },
+        { token: 'keyword', foreground: 'fb923c' },
+        { token: 'string', foreground: 'd6d3cb' },
+        { token: 'number', foreground: 'fdba74' },
+        { token: 'type', foreground: 'e5e5e5' }
+      ],
+      colors: {
+        'editor.background': '#1c1c1e',
+        'editor.foreground': '#e8e5de',
+        'editor.lineHighlightBackground': '#252528',
+        'editor.selectionBackground': '#3a3a3f',
+        'editorLineNumber.foreground': '#636366',
+        'editorLineNumber.activeForeground': '#e5e5e5',
+        'editorCursor.foreground': '#f25c19',
+        'editorIndentGuide.background': '#2c2c2e',
+        'editorWidget.background': '#1a1a1c',
+        'editorGutter.background': '#1c1c1e'
+      }
+    });
+  };
+
   return (
-    <div className="flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+    <div className="flex flex-col rounded-xl border border-white/10 bg-[#1c1c1e] overflow-hidden">
       {/* Editor Toolbar */}
       <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-200">
         <div className="flex items-center gap-3">
@@ -145,16 +171,17 @@ export const CodeEditor = ({
               renderLineHighlight: 'all',
               automaticLayout: true,
             }}
-            theme="vs"
+            beforeMount={handleBeforeMount}
+            theme="gv-dark-grey"
             onMount={() => {}}
             loading={
-              <div className="flex items-center justify-center h-full text-slate-400 text-xs">
+              <div className="flex items-center justify-center h-full text-neutral-500 bg-[#1c1c1e] text-xs font-mono">
                 Loading editor...
               </div>
             }
           />
         ) : (
-          /* Graceful fallback if Monaco CDN fails to load */
+          /* Graceful fallback if Monaco fails to load */
           <textarea
             value={code}
             readOnly={readOnly}
@@ -162,7 +189,7 @@ export const CodeEditor = ({
             rows={15}
             spellCheck={false}
             placeholder="// Paste or write your solution code here..."
-            className="w-full h-full p-4 font-mono text-xs sm:text-sm text-slate-800 bg-slate-50 focus:outline-none focus:bg-white resize-y leading-relaxed"
+            className="w-full h-full p-4 font-mono text-xs sm:text-sm text-[#e8e5de] bg-[#1c1c1e] focus:outline-none resize-y leading-relaxed"
           />
         )}
       </div>
